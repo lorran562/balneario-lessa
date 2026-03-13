@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balneário Lessa — Um Paraíso Natural em Ariquemes, RO</title>
+<meta name="description" content="Balneário Lessa — piscinas naturais, cachoeira, restaurante, pesca e muito mais. O paraíso natural de Ariquemes, Rondônia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ LOADER ══ -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-wave"></div>
+    <div class="loader-logo">Balneário<span>Lessa</span></div>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">🌿</span>
+      <div class="logo-text">Balneário<span>Lessa</span></div>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#atracoes">Atrações</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#depoimentos">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="#reservas" class="btn-reservar-nav">Reservar Agora</a>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=1600&q=85" alt="Balneário Lessa" class="hero-img" id="heroImg">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge reveal">
+      <span class="badge-star">★★★★★</span>
+      <span>Mais Visitado de Ariquemes</span>
+    </div>
+    <h1 class="hero-title reveal delay-1">
+      Um Paraíso<br><em>Natural</em> em<br>Ariquemes
+    </h1>
+    <p class="hero-sub reveal delay-2">
+      Mergulhe na natureza. Piscinas cristalinas, cachoeiras, gastronomia regional e aventura para toda a família — a apenas minutos do centro.
+    </p>
+    <div class="hero-btns reveal delay-3">
+      <a href="#reservas" class="btn-primary">
+        <span>📅</span> Reservar Agora
+      </a>
+      <a href="#atracoes" class="btn-ghost">
+        Conhecer o Balneário
+      </a>
+    </div>
+    <div class="hero-stats reveal delay-4">
+      <div class="hstat"><div class="hstat-n" data-count="12000">0</div><div class="hstat-l">Visitantes/ano</div></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><div class="hstat-n" data-count="4.9">0</div><div class="hstat-l">Avaliação média</div></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><div class="hstat-n" data-count="15">0</div><div class="hstat-l">Anos de história</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Role para baixo</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══ DESTAQUES ══ -->
+<section id="destaques">
+  <div class="container">
+    <div class="destaque-grid">
+      <div class="destaque-card reveal">
+        <div class="dc-icon">🏊</div>
+        <div class="dc-title">Piscinas Naturais</div>
+        <div class="dc-text">Águas cristalinas direto da natureza</div>
+      </div>
+      <div class="destaque-card reveal delay-1">
+        <div class="dc-icon">🍽️</div>
+        <div class="dc-title">Restaurante Próprio</div>
+        <div class="dc-text">Culinária regional autêntica</div>
+      </div>
+      <div class="destaque-card reveal delay-2">
+        <div class="dc-icon">🎣</div>
+        <div class="dc-title">Pesca Esportiva</div>
+        <div class="dc-text">Lago exclusivo com peixes nativos</div>
+      </div>
+      <div class="destaque-card reveal delay-3">
+        <div class="dc-icon">🎪</div>
+        <div class="dc-title">Eventos Privados</div>
+        <div class="dc-text">Espaço para celebrações inesquecíveis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ATRAÇÕES ══ -->
+<section id="atracoes">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-tag">O que nos torna único</div>
+      <h2 class="sec-title">Nossas <em>Atrações</em></h2>
+      <p class="sec-sub">Cada canto do Balneário Lessa foi pensado para criar memórias que durarão para sempre</p>
+    </div>
+    <div class="atracoes-grid">
+
+      <div class="atracao-card reveal" style="--delay:.0s">
+        <div class="ac-img-wrap">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Piscinas Naturais">
+          <div class="ac-overlay">
+            <a href="#reservas" class="ac-btn">Reservar</a>
+          </div>
+        </div>
+        <div class="ac-body">
+          <span class="ac-tag">Atração principal</span>
+          <h3 class="ac-title">Piscinas Naturais</h3>
+          <p class="ac-text">Mergulhe em piscinas de águas cristalinas alimentadas por nascentes naturais. Perfeito para adultos e crianças.</p>
+          <div class="ac-info">
+            <span>🕐 Aberto todos os dias</span>
+            <span>👨‍👩‍👧‍👦 Para toda família</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="atracao-card reveal" style="--delay:.1s">
+        <div class="ac-img-wrap">
+          <img src="https://images.unsplash.com/photo-1511553402-27d69de0b3ff?w=600&q=80" alt="Cachoeira">
+          <div class="ac-overlay">
+            <a href="#reservas" class="ac-btn">Reservar</a>
+          </div>
+        </div>
+        <div class="ac-body">
+          <span class="ac-tag">Natureza</span>
+          <h3 class="ac-title">Cachoeira</h3>
+          <p class="ac-text">Uma cachoeira deslumbrante em meio à Floresta Amazônica. Trilha guiada disponível para toda a família.</p>
+          <div class="ac-info">
+            <span>🥾 Trilha guiada</span>
+            <span>📸 Cenário incrível</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="atracao-card reveal" style="--delay:.2s">
+        <div class="ac-img-wrap">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurante">
+          <div class="ac-overlay">
+            <a href="#reservas" class="ac-btn">Reservar Mesa</a>
+          </div>
+        </div>
+        <div class="ac-body">
+          <span class="ac-tag">Gastronomia</span>
+          <h3 class="ac-title">Restaurante</h3>
+          <p class="ac-text">Sabores genuínos da culinária rondoniense. Peixe fresco, pratos regionais e drinks tropicais à beira da piscina.</p>
+          <div class="ac-info">
+            <span>🐟 Peixe fresco diário</span>
+            <span>🍹 Bar completo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="atracao-card reveal" style="--delay:.3s">
+        <div class="ac-img-wrap">
+          <img src="https://images.unsplash.com/photo-1530871384952-1a5a44dd3c52?w=600&q=80" alt="Pesca Esportiva">
+          <div class="ac-overlay">
+            <a href="#reservas" class="ac-btn">Reservar</a>
+          </div>
+        </div>
+        <div class="ac-body">
+          <span class="ac-tag">Aventura</span>
+          <h3 class="ac-title">Pesca Esportiva</h3>
+          <p class="ac-text">Lago exclusivo com tucunaré, tambaqui e outras espécies nativas. Equipamentos disponíveis para locação.</p>
+          <div class="ac-info">
+            <span>🎣 Equipamentos para locar</span>
+            <span>🏆 Competições mensais</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="atracao-card reveal" style="--delay:.4s">
+        <div class="ac-img-wrap">
+          <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600&q=80" alt="Quadriciclo">
+          <div class="ac-overlay">
+            <a href="#reservas" class="ac-btn">Reservar</a>
+          </div>
+        </div>
+        <div class="ac-body">
+          <span class="ac-tag">Aventura</span>
+          <h3 class="ac-title">Passeio de Quadriciclo</h3>
+          <p class="ac-text">Explore trilhas emocionantes pela mata nativa em quadriciclos modernos. Adrenalina em meio à natureza amazônica.</p>
+          <div class="ac-info">
+            <span>⛽ Combustível incluso</span>
+            <span>🪖 Equipamento de segurança</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="atracao-card reveal" style="--delay:.5s">
+        <div class="ac-img-wrap">
+          <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=600&q=80" alt="Área de Churrasco">
+          <div class="ac-overlay">
+            <a href="#reservas" class="ac-btn">Reservar</a>
+          </div>
+        </div>
+        <div class="ac-body">
+          <span class="ac-tag">Lazer</span>
+          <h3 class="ac-title">Área de Churrasco</h3>
+          <p class="ac-text">Quiosques privativos totalmente equipados com churrasqueira, pia, mesas e cadeiras. Ideal para reunir a família.</p>
+          <div class="ac-info">
+            <span>🔥 Churrasqueira inclusa</span>
+            <span>🏠 Espaço privativo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="atracao-card reveal" style="--delay:.6s">
+        <div class="ac-img-wrap">
+          <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80" alt="Espaço para Eventos">
+          <div class="ac-overlay">
+            <a href="#reservas" class="ac-btn">Solicitar Orçamento</a>
+          </div>
+        </div>
+        <div class="ac-body">
+          <span class="ac-tag">Eventos</span>
+          <h3 class="ac-title">Espaço para Eventos</h3>
+          <p class="ac-text">Salão coberto para até 300 pessoas. Infraestrutura completa para festas, casamentos, retiros e eventos corporativos.</p>
+          <div class="ac-info">
+            <span>👥 Até 300 pessoas</span>
+            <span>🎊 Infraestrutura completa</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESERVAS ══ -->
+<section id="reservas">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-tag">Reserve seu dia</div>
+      <h2 class="sec-title">Faça sua <em>Reserva</em></h2>
+      <p class="sec-sub">Garanta sua vaga agora mesmo. Pagamento simples via PIX.</p>
+    </div>
+    <div class="reserva-wrapper reveal">
+      <div class="reserva-form-side">
+        <h3 class="reserva-form-title">Detalhes da Reserva</h3>
+
+        <div class="form-group">
+          <label>📅 Data da Visita</label>
+          <input type="date" id="resData" onchange="calcPreco()">
+        </div>
+
+        <div class="form-group">
+          <label>👥 Número de Pessoas</label>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(-1)">−</button>
+            <span id="qtyDisplay">2</span>
+            <button onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>🏠 Escolha seu Espaço</label>
+          <div class="espaco-grid">
+            <div class="espaco-opt selected" onclick="selectEspaco(this,'Entrada Geral',25)" data-preco="25">
+              <div class="eo-icon">🏊</div>
+              <div class="eo-name">Entrada Geral</div>
+              <div class="eo-preco">R$ 25/pessoa</div>
+            </div>
+            <div class="espaco-opt" onclick="selectEspaco(this,'Quiosque Pequeno',120)" data-preco="120">
+              <div class="eo-icon">🏠</div>
+              <div class="eo-name">Quiosque P</div>
+              <div class="eo-preco">R$ 120/dia</div>
+            </div>
+            <div class="espaco-opt" onclick="selectEspaco(this,'Quiosque Grande',220)" data-preco="220">
+              <div class="eo-icon">🏡</div>
+              <div class="eo-name">Quiosque G</div>
+              <div class="eo-preco">R$ 220/dia</div>
+            </div>
+            <div class="espaco-opt" onclick="selectEspaco(this,'Área VIP',350)" data-preco="350">
+              <div class="eo-icon">⭐</div>
+              <div class="eo-name">Área VIP</div>
+              <div class="eo-preco">R$ 350/dia</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>✨ Adicionais</label>
+          <div class="adicionais-grid">
+            <label class="adicional-check">
+              <input type="checkbox" onchange="calcPreco()"> 🎣 Pesca esportiva (+R$40/pessoa)
+            </label>
+            <label class="adicional-check">
+              <input type="checkbox" onchange="calcPreco()"> 🏍️ Quadriciclo (+R$60/pessoa)
+            </label>
+            <label class="adicional-check">
+              <input type="checkbox" onchange="calcPreco()"> 🥩 Churrasco completo (+R$35/pessoa)
+            </label>
+          </div>
+        </div>
+
+        <div class="preco-box">
+          <div class="preco-row">
+            <span id="precoDescricao">Entrada Geral × 2</span>
+            <span id="precoBase">R$ 50,00</span>
+          </div>
+          <div class="preco-row" id="precoAdicionaisRow" style="display:none">
+            <span>Adicionais</span>
+            <span id="precoAdicionais">R$ 0,00</span>
+          </div>
+          <div class="preco-total-row">
+            <span>Total estimado</span>
+            <span id="precoTotal" class="preco-total-val">R$ 50,00</span>
+          </div>
+        </div>
+
+        <button class="btn-pix" onclick="abrirPix()">
+          <span>⚡</span> Pagar com PIX
+        </button>
+        <p class="reserva-wa-hint">ou <a href="https://wa.me/5569999999999?text=Olá!%20Quero%20fazer%20uma%20reserva%20no%20Balneário%20Lessa." target="_blank">reserve pelo WhatsApp</a></p>
+      </div>
+
+      <div class="reserva-info-side">
+        <div class="info-card">
+          <h4>⏰ Horário de Funcionamento</h4>
+          <div class="horario-list">
+            <div class="hor-item"><span>Segunda a Sexta</span><span class="hor-time">8h às 18h</span></div>
+            <div class="hor-item destaque"><span>Sábados e Domingos</span><span class="hor-time">7h às 19h</span></div>
+            <div class="hor-item destaque"><span>Feriados</span><span class="hor-time">7h às 19h</span></div>
+          </div>
+        </div>
+        <div class="info-card">
+          <h4>📋 O que está incluso</h4>
+          <ul class="incluso-list">
+            <li>✅ Acesso às piscinas naturais</li>
+            <li>✅ Estacionamento gratuito</li>
+            <li>✅ Vestiários e duchas</li>
+            <li>✅ Equipe de salva-vidas</li>
+            <li>✅ Área de descanso</li>
+            <li>✅ Wi-Fi nas áreas comuns</li>
+          </ul>
+        </div>
+        <div class="info-card info-card-green">
+          <div class="ic-badge">🌿 Dica</div>
+          <p>Chegue cedo nos fins de semana para garantir o melhor lugar! Reserve com antecedência e ganhe 10% de desconto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PIX MODAL ══ -->
+<div id="pixModal" class="modal-overlay" onclick="fecharPix()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="fecharPix()">✕</button>
+    <div class="pix-header">
+      <div class="pix-logo">⚡ PIX</div>
+      <h3>Confirme sua reserva</h3>
+      <p id="pixDescricao">Entrada Geral × 2 pessoas</p>
+    </div>
+    <div class="pix-qr">
+      <div class="qr-box">
+        <div class="qr-grid" id="qrGrid"></div>
+      </div>
+      <p class="qr-instrucao">Escaneie com seu banco</p>
+    </div>
+    <div class="pix-valor-box">
+      <span>Valor total:</span>
+      <span id="pixValor" class="pix-val">R$ 50,00</span>
+    </div>
+    <div class="pix-key-box">
+      <span>Chave PIX:</span>
+      <code id="pixKey" onclick="copiarChave()">69999999999</code>
+      <button onclick="copiarChave()" class="btn-copiar">📋 Copiar</button>
+    </div>
+    <p class="pix-aviso">⚠️ Site demonstrativo — pagamento não processado</p>
+    <a href="https://wa.me/5569999999999?text=Olá!%20Realizei%20o%20pagamento%20PIX%20e%20quero%20confirmar%20minha%20reserva%20no%20Balneário%20Lessa." target="_blank" class="btn-confirmar-wa">
+      ✅ Confirmar reserva pelo WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- ══ GALERIA ══ -->
+<section id="galeria">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-tag">Nosso espaço</div>
+      <h2 class="sec-title">Galeria de <em>Fotos</em></h2>
+    </div>
+  </div>
+  <div class="galeria-grid">
+    <div class="gal-item reveal tall" style="--delay:.0s">
+      <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Natureza">
+      <div class="gal-hover"><span>🌿 Natureza</span></div>
+    </div>
+    <div class="gal-item reveal" style="--delay:.05s">
+      <img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=600&q=80" alt="Piscina">
+      <div class="gal-hover"><span>🏊 Piscinas</span></div>
+    </div>
+    <div class="gal-item reveal" style="--delay:.1s">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurante">
+      <div class="gal-hover"><span>🍽️ Restaurante</span></div>
+    </div>
+    <div class="gal-item reveal wide" style="--delay:.15s">
+      <img src="https://images.unsplash.com/photo-1511553402-27d69de0b3ff?w=800&q=80" alt="Cachoeira">
+      <div class="gal-hover"><span>💧 Cachoeira</span></div>
+    </div>
+    <div class="gal-item reveal" style="--delay:.2s">
+      <img src="https://images.unsplash.com/photo-1530871384952-1a5a44dd3c52?w=600&q=80" alt="Pesca">
+      <div class="gal-hover"><span>🎣 Pesca</span></div>
+    </div>
+    <div class="gal-item reveal" style="--delay:.25s">
+      <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=600&q=80" alt="Churrasco">
+      <div class="gal-hover"><span>🔥 Churrasco</span></div>
+    </div>
+    <div class="gal-item reveal" style="--delay:.3s">
+      <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80" alt="Eventos">
+      <div class="gal-hover"><span>🎊 Eventos</span></div>
+    </div>
+    <div class="gal-item reveal tall" style="--delay:.35s">
+      <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600&q=80" alt="Aventura">
+      <div class="gal-hover"><span>🏍️ Aventura</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EVENTOS ══ -->
+<section id="eventos">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-tag">Celebre aqui</div>
+      <h2 class="sec-title">Eventos <em>Especiais</em></h2>
+      <p class="sec-sub">O cenário perfeito para os momentos mais importantes da sua vida</p>
+    </div>
+    <div class="eventos-grid">
+      <div class="evento-card reveal" style="--delay:.0s">
+        <div class="ev-icon">✝️</div>
+        <h4 class="ev-title">Batismos</h4>
+        <p class="ev-text">Nossas águas naturais formam o cenário perfeito para este momento sagrado. Recebemos grupos com estrutura completa.</p>
+        <div class="ev-cap">👥 Até 200 convidados</div>
+        <a href="https://wa.me/5569999999999?text=Olá!%20Tenho%20interesse%20em%20realizar%20um%20Batismo%20no%20Balneário%20Lessa." target="_blank" class="ev-btn">Solicitar Orçamento</a>
+      </div>
+      <div class="evento-card reveal" style="--delay:.1s">
+        <div class="ev-icon">🙏</div>
+        <h4 class="ev-title">Retiros de Igreja</h4>
+        <p class="ev-text">Ambiente tranquilo e afastado da cidade, ideal para retiros espirituais e encontros de comunidade religiosa.</p>
+        <div class="ev-cap">👥 Grupos de qualquer tamanho</div>
+        <a href="https://wa.me/5569999999999?text=Olá!%20Tenho%20interesse%20em%20realizar%20um%20Retiro%20no%20Balneário%20Lessa." target="_blank" class="ev-btn">Solicitar Orçamento</a>
+      </div>
+      <div class="evento-card reveal" style="--delay:.2s">
+        <div class="ev-icon">👨‍👩‍👧‍👦</div>
+        <h4 class="ev-title">Encontros de Família</h4>
+        <p class="ev-text">O lugar certo para reunir a família inteira. Espaço para crianças, adultos e idosos com total conforto e segurança.</p>
+        <div class="ev-cap">👥 Qualquer tamanho</div>
+        <a href="https://wa.me/5569999999999?text=Olá!%20Quero%20reservar%20para%20um%20encontro%20de%20família%20no%20Balneário%20Lessa." target="_blank" class="ev-btn">Solicitar Orçamento</a>
+      </div>
+      <div class="evento-card reveal" style="--delay:.3s">
+        <div class="ev-icon">💼</div>
+        <h4 class="ev-title">Eventos Corporativos</h4>
+        <p class="ev-text">Integração de equipes, confraternizações e treinamentos ao ar livre. Salas disponíveis e projetor incluso.</p>
+        <div class="ev-cap">👥 Até 300 pessoas</div>
+        <a href="https://wa.me/5569999999999?text=Olá!%20Tenho%20interesse%20em%20realizar%20um%20Evento%20Corporativo%20no%20Balneário%20Lessa." target="_blank" class="ev-btn">Solicitar Orçamento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEPOIMENTOS ══ -->
+<section id="depoimentos">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-tag">O que dizem nossos visitantes</div>
+      <h2 class="sec-title">Avaliações <em>Reais</em></h2>
+    </div>
+    <div class="dep-avg reveal">
+      <div class="dep-avg-num">4.9</div>
+      <div>
+        <div class="dep-stars">★★★★★</div>
+        <div class="dep-avg-lbl">Baseado em 847 avaliações</div>
+      </div>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card reveal" style="--delay:.0s">
+        <div class="dep-stars-sm">★★★★★</div>
+        <p class="dep-texto">"O melhor passeio que já fiz em Rondônia! As piscinas são incríveis e a comida do restaurante é maravilhosa. Voltaremos com certeza!"</p>
+        <div class="dep-autor">
+          <div class="dep-avatar">M</div>
+          <div><strong>Maria Clara S.</strong><div class="dep-city">Ariquemes, RO</div></div>
+        </div>
+      </div>
+      <div class="dep-card reveal" style="--delay:.1s">
+        <div class="dep-stars-sm">★★★★★</div>
+        <p class="dep-texto">"Fizemos o batismo da nossa filha aqui e foi emocionante demais. A equipe foi atenciosa do início ao fim. Lugar abençoado!"</p>
+        <div class="dep-autor">
+          <div class="dep-avatar dep-b">J</div>
+          <div><strong>João Paulo M.</strong><div class="dep-city">Ji-Paraná, RO</div></div>
+        </div>
+      </div>
+      <div class="dep-card reveal" style="--delay:.2s">
+        <div class="dep-stars-sm">★★★★★</div>
+        <p class="dep-texto">"Levei minha família toda de Porto Velho só para conhecer o Balneário Lessa. Valeu cada km! As crianças não queriam ir embora."</p>
+        <div class="dep-autor">
+          <div class="dep-avatar dep-c">A</div>
+          <div><strong>Ana Beatriz R.</strong><div class="dep-city">Porto Velho, RO</div></div>
+        </div>
+      </div>
+      <div class="dep-card reveal" style="--delay:.3s">
+        <div class="dep-stars-sm">★★★★★</div>
+        <p class="dep-texto">"Realizamos o retiro da nossa igreja aqui e foi perfeito. Estrutura excelente, ambiente acolhedor e natureza deslumbrante. Recomendo!"</p>
+        <div class="dep-autor">
+          <div class="dep-avatar dep-d">P</div>
+          <div><strong>Pastor Rodrigo L.</strong><div class="dep-city">Ariquemes, RO</div></div>
+        </div>
+      </div>
+      <div class="dep-card reveal" style="--delay:.4s">
+        <div class="dep-stars-sm">★★★★★</div>
+        <p class="dep-texto">"O passeio de quadriciclo é incrível! Percurso bem montado, equipamentos seguros e os monitores são excelentes. Adrenalina pura!"</p>
+        <div class="dep-autor">
+          <div class="dep-avatar dep-e">C</div>
+          <div><strong>Carlos Eduardo T.</strong><div class="dep-city">Cacoal, RO</div></div>
+        </div>
+      </div>
+      <div class="dep-card reveal" style="--delay:.5s">
+        <div class="dep-stars-sm">★★★★★</div>
+        <p class="dep-texto">"Pesquei o maior tucunaré da minha vida aqui! Lago bem cuidado, muitos peixes. O churrasco depois com o peixe que pesquei não tem preço."</p>
+        <div class="dep-autor">
+          <div class="dep-avatar dep-f">R</div>
+          <div><strong>Roberto Figueira</strong><div class="dep-city">Jaru, RO</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LOCALIZAÇÃO ══ -->
+<section id="localizacao">
+  <div class="container">
+    <div class="loc-grid reveal">
+      <div class="loc-info">
+        <div class="sec-tag">Como chegar</div>
+        <h2 class="sec-title" style="text-align:left">Nossa <em>Localização</em></h2>
+        <div class="loc-detalhes">
+          <div class="loc-item">
+            <span class="loc-icon">📍</span>
+            <div>
+              <strong>Endereço</strong>
+              <p>Zona Rural, Ariquemes — Rondônia, Brasil</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <span class="loc-icon">🚗</span>
+            <div>
+              <strong>Como chegar</strong>
+              <p>A 15 minutos do centro de Ariquemes. Estrada asfaltada até a entrada.</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <span class="loc-icon">📞</span>
+            <div>
+              <strong>Telefone / WhatsApp</strong>
+              <p>(69) 9 9999-9999</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <span class="loc-icon">⏰</span>
+            <div>
+              <strong>Horários</strong>
+              <p>Seg–Sex: 8h–18h · Sáb–Dom e Feriados: 7h–19h</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Balneario+Lessa+Ariquemes+RO" target="_blank" class="btn-maps">
+          🗺️ Abrir no Google Maps
+        </a>
+      </div>
+      <div class="loc-mapa">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62978.70386020418!2d-63.08059!3d-9.91224!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93a05d30d1c6d1a1%3A0x26c7b6be9bce3500!2sAriquemes%2C%20RO!5e0!3m2!1spt!2sbr!4v1680000000000"
+          width="100%" height="400" style="border:0;border-radius:1.2rem;" allowfullscreen loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTATO ══ -->
+<section id="contato">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-tag">Fale conosco</div>
+      <h2 class="sec-title">Entre em <em>Contato</em></h2>
+    </div>
+    <div class="contato-grid reveal">
+      <div class="contato-form-side">
+        <div class="cform-group">
+          <label>Seu nome</label>
+          <input type="text" placeholder="Como podemos te chamar?">
+        </div>
+        <div class="cform-group">
+          <label>WhatsApp / Telefone</label>
+          <input type="tel" placeholder="(69) 9 0000-0000">
+        </div>
+        <div class="cform-group">
+          <label>Assunto</label>
+          <select>
+            <option>Reserva de quiosque</option>
+            <option>Evento privado</option>
+            <option>Dúvidas gerais</option>
+            <option>Parceria comercial</option>
+          </select>
+        </div>
+        <div class="cform-group">
+          <label>Mensagem</label>
+          <textarea placeholder="Nos conte o que você precisa..."></textarea>
+        </div>
+        <button class="btn-enviar" onclick="enviarWA()">
+          💬 Enviar pelo WhatsApp
+        </button>
+      </div>
+      <div class="contato-info-side">
+        <div class="ci-card">
+          <div class="ci-icon">📱</div>
+          <h4>WhatsApp</h4>
+          <p>(69) 9 9999-9999</p>
+          <a href="https://wa.me/5569999999999" target="_blank" class="ci-btn">Chamar agora</a>
+        </div>
+        <div class="ci-card">
+          <div class="ci-icon">📸</div>
+          <h4>Instagram</h4>
+          <p>@balneario.lessa</p>
+          <a href="https://instagram.com/balneario.lessa" target="_blank" class="ci-btn">Seguir</a>
+        </div>
+        <div class="ci-card">
+          <div class="ci-icon">📘</div>
+          <h4>Facebook</h4>
+          <p>/BalnearioLessa</p>
+          <a href="https://facebook.com/BalnearioLessa" target="_blank" class="ci-btn">Curtir</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">🌿 Balneário<span>Lessa</span></div>
+        <p>Um paraíso natural em Ariquemes, Rondônia. Natureza, lazer e memórias inesquecíveis para toda família.</p>
+        <div class="footer-socials">
+          <a href="#" target="_blank">📸</a>
+          <a href="#" target="_blank">📘</a>
+          <a href="#" target="_blank">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Atrações</h5>
+        <ul>
+          <li><a href="#atracoes">Piscinas Naturais</a></li>
+          <li><a href="#atracoes">Cachoeira</a></li>
+          <li><a href="#atracoes">Restaurante</a></li>
+          <li><a href="#atracoes">Pesca Esportiva</a></li>
+          <li><a href="#atracoes">Quadriciclo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Eventos</h5>
+        <ul>
+          <li><a href="#eventos">Batismos</a></li>
+          <li><a href="#eventos">Retiros</a></li>
+          <li><a href="#eventos">Encontros de Família</a></li>
+          <li><a href="#eventos">Eventos Corporativos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contato</h5>
+        <ul>
+          <li>📍 Ariquemes, RO</li>
+          <li>📞 (69) 9 9999-9999</li>
+          <li>⏰ Seg–Sex: 8h–18h</li>
+          <li>⏰ Sáb–Dom: 7h–19h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Balneário Lessa — Todos os direitos reservados · Ariquemes, RO</p>
+      <p>Site criado por <strong>Lorran</strong> · Desenvolvedor Web</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ BOTÃO FLUTUANTE ══ -->
+<div class="float-btns">
+  <div class="float-tooltip">💬 Fale conosco</div>
+  <a href="https://wa.me/5569999999999?text=Olá!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20Balneário%20Lessa." target="_blank" class="float-wa">💬</a>
+  <a href="#reservas" class="float-reserva">📅 Reservar</a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
