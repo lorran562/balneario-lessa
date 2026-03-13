@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Engineering Lab — Agente Lorran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   DIGITAL ENGINEERING LAB — Interface Principal
+   Estética: Laboratório Científico Futurista / Terminal Avançado
+   Paleta: Preto profundo + Verde neón + Ciano + Âmbar de alerta
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --bg:        #050b0e;
+  --bg2:       #080f14;
+  --bg3:       #0c1620;
+  --panel:     rgba(10,22,32,.85);
+  --border:    rgba(0,255,136,.12);
+  --border-m:  rgba(0,255,136,.3);
+  --green:     #00ff88;
+  --green-d:   #00c968;
+  --cyan:      #00d4ff;
+  --amber:     #ffaa00;
+  --red:       #ff4455;
+  --text:      #c8dde8;
+  --text-d:    #5a7a8a;
+  --white:     #f0f8ff;
+  --mono:      'Space Mono', monospace;
+  --display:   'Syne', sans-serif;
+  --glow-g:    0 0 20px rgba(0,255,136,.3);
+  --glow-c:    0 0 20px rgba(0,212,255,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--mono);background:var(--bg);color:var(--text);display:flex;flex-direction:column}
+
+/* ── GRID BACKGROUND ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0,255,136,.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0,212,255,.04) 0%, transparent 50%),
+    linear-gradient(rgba(0,255,136,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,136,.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* ── TOPBAR ── */
+#topbar{
+  position:relative;z-index:100;
+  display:flex;align-items:center;gap:0;
+  height:52px;
+  background:rgba(5,11,14,.95);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+  backdrop-filter:blur(12px);
+}
+.tb-logo{
+  display:flex;align-items:center;gap:10px;
+  padding:0 20px;border-right:1px solid var(--border);
+  height:100%;
+}
+.tb-logo-icon{
+  width:30px;height:30px;border-radius:6px;
+  background:linear-gradient(135deg,#001a0d,#003320);
+  border:1px solid var(--border-m);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;box-shadow:var(--glow-g);
+}
+.tb-logo-text{
+  font-family:var(--display);font-size:13px;font-weight:700;
+  color:var(--white);letter-spacing:.05em;
+}
+.tb-logo-text span{color:var(--green);font-size:10px;display:block;font-weight:400;letter-spacing:.15em;margin-top:1px}
+.tb-status{
+  display:flex;align-items:center;gap:6px;
+  padding:0 16px;border-right:1px solid var(--border);height:100%;
+  font-size:10px;color:var(--text-d);letter-spacing:.06em;text-transform:uppercase;
+}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:var(--glow-g);animation:pulse-g 2s ease-in-out infinite}
+@keyframes pulse-g{0%,100%{opacity:1}50%{opacity:.4}}
+.tb-nav{display:flex;align-items:stretch;height:100%;margin-left:auto}
+.tb-btn{
+  display:flex;align-items:center;gap:6px;padding:0 14px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-d);cursor:pointer;border:none;background:transparent;
+  border-right:1px solid var(--border);transition:all .2s;
+  white-space:nowrap;
+}
+.tb-btn:hover{color:var(--green);background:rgba(0,255,136,.04)}
+.tb-btn.active{color:var(--green);background:rgba(0,255,136,.06)}
+.tb-btn svg{flex-shrink:0}
+.tb-action{
+  display:flex;align-items:center;gap:6px;
+  padding:0 16px;margin:8px 12px;border-radius:6px;
+  background:rgba(0,255,136,.1);border:1px solid var(--border-m);
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--green);cursor:pointer;transition:all .2s;
+  box-shadow:var(--glow-g);
+}
+.tb-action:hover{background:rgba(0,255,136,.18);box-shadow:0 0 30px rgba(0,255,136,.4)}
+
+/* ── LAYOUT PRINCIPAL ── */
+#layout{display:flex;flex:1;overflow:hidden;position:relative;z-index:1}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  width:220px;flex-shrink:0;
+  background:rgba(5,11,14,.9);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+}
+#sidebar::-webkit-scrollbar{width:3px}
+#sidebar::-webkit-scrollbar-track{background:transparent}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border-m);border-radius:2px}
+.sb-section{padding:12px 0 4px}
+.sb-label{
+  font-size:9px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--text-d);padding:0 14px 6px;font-weight:700;
+}
+.sb-item{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 14px;cursor:pointer;
+  font-size:10px;letter-spacing:.04em;color:var(--text-d);
+  transition:all .15s;position:relative;
+}
+.sb-item:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.sb-item.active{color:var(--green)}
+.sb-item.active::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:2px;background:var(--green);box-shadow:var(--glow-g);
+}
+.sb-item-icon{width:14px;height:14px;flex-shrink:0;opacity:.7}
+.sb-item.active .sb-item-icon{opacity:1}
+.sb-badge{
+  margin-left:auto;font-size:9px;padding:1px 5px;
+  border-radius:3px;background:rgba(0,255,136,.1);
+  color:var(--green);border:1px solid rgba(0,255,136,.2);
+}
+.sb-divider{height:1px;background:var(--border);margin:8px 14px}
+
+/* ── MAIN AREA ── */
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+
+/* ── VIEWPORT 3D ── */
+#viewport{
+  flex:1;position:relative;overflow:hidden;
+  background:var(--bg2);
+}
+#viewport-canvas{width:100%;height:100%;display:block}
+.vp-overlay{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(to right, rgba(5,11,14,.6) 0%, transparent 15%, transparent 85%, rgba(5,11,14,.6) 100%),
+    linear-gradient(to bottom, rgba(5,11,14,.3) 0%, transparent 8%, transparent 92%, rgba(5,11,14,.3) 100%);
+}
+/* scan line effect */
+.vp-scan{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(0,255,136,.3),transparent);
+  animation:scan 8s linear infinite;pointer-events:none;
+}
+@keyframes scan{from{top:0}to{top:100%}}
+
+/* HUD corner indicators */
+.hud{position:absolute;pointer-events:none}
+.hud-tl{top:12px;left:12px}
+.hud-tr{top:12px;right:12px}
+.hud-bl{bottom:12px;left:12px}
+.hud-br{bottom:12px;right:12px}
+.hud-corner{
+  width:20px;height:20px;
+  border-color:var(--green);border-style:solid;opacity:.4;
+}
+.hud-tl .hud-corner{border-width:2px 0 0 2px}
+.hud-tr .hud-corner{border-width:2px 2px 0 0}
+.hud-bl .hud-corner{border-width:0 0 2px 2px}
+.hud-br .hud-corner{border-width:0 2px 2px 0}
+.hud-coords{
+  font-size:9px;color:var(--green);letter-spacing:.08em;
+  text-shadow:var(--glow-g);margin-top:6px;opacity:.7;
+}
+.hud-fps{
+  font-size:9px;color:var(--cyan);letter-spacing:.08em;
+  text-shadow:var(--glow-c);margin-bottom:6px;opacity:.7;text-align:right;
+}
+
+/* Viewport controls */
+.vp-controls{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  display:flex;gap:4px;
+  background:rgba(5,11,14,.8);border:1px solid var(--border);
+  border-radius:8px;padding:6px;backdrop-filter:blur(8px);
+  pointer-events:all;
+}
+.vp-ctrl-btn{
+  width:32px;height:32px;border-radius:5px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  color:var(--text-d);font-size:11px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;font-family:var(--mono);
+}
+.vp-ctrl-btn:hover{background:rgba(0,255,136,.1);color:var(--green);border-color:var(--border-m)}
+.vp-ctrl-btn.active{background:rgba(0,255,136,.15);color:var(--green);border-color:var(--border-m);box-shadow:var(--glow-g)}
+.vp-mode-label{
+  position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--green);opacity:.6;text-shadow:var(--glow-g);pointer-events:none;
+}
+/* city loading state */
+.vp-loading{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:var(--bg2);z-index:10;
+  transition:opacity .6s ease;
+}
+.vp-loading.hidden{opacity:0;pointer-events:none}
+.vp-loading-ring{
+  width:60px;height:60px;border-radius:50%;
+  border:2px solid rgba(0,255,136,.1);
+  border-top-color:var(--green);
+  animation:spin 1s linear infinite;margin-bottom:16px;
+  box-shadow:var(--glow-g);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vp-loading-text{font-size:11px;color:var(--green);letter-spacing:.15em;text-transform:uppercase;opacity:.8}
+.vp-loading-sub{font-size:9px;color:var(--text-d);letter-spacing:.1em;margin-top:6px}
+.vp-loading-bar{width:200px;height:2px;background:rgba(0,255,136,.1);border-radius:1px;margin-top:16px;overflow:hidden}
+.vp-loading-fill{height:100%;background:var(--green);border-radius:1px;width:0;transition:width .4s ease;box-shadow:var(--glow-g)}
+
+/* Layer toggles */
+.layer-panel{
+  position:absolute;top:50%;right:12px;transform:translateY(-50%);
+  background:rgba(5,11,14,.85);border:1px solid var(--border);
+  border-radius:8px;padding:8px;backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;gap:4px;pointer-events:all;min-width:130px;
+}
+.layer-item{
+  display:flex;align-items:center;gap:7px;
+  padding:4px 6px;border-radius:4px;cursor:pointer;
+  font-size:9px;letter-spacing:.06em;color:var(--text-d);
+  transition:all .15s;text-transform:uppercase;
+}
+.layer-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.layer-toggle{
+  width:24px;height:12px;border-radius:6px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  position:relative;transition:all .2s;flex-shrink:0;cursor:pointer;
+}
+.layer-toggle.on{background:rgba(0,255,136,.2);border-color:var(--green)}
+.layer-toggle::after{
+  content:'';position:absolute;top:2px;left:2px;
+  width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);
+  transition:all .2s;
+}
+.layer-toggle.on::after{left:14px;background:var(--green);box-shadow:var(--glow-g)}
+
+/* ── BOTTOM PANEL ── */
+#bottom{
+  height:240px;flex-shrink:0;
+  border-top:1px solid var(--border);
+  display:flex;background:rgba(5,11,14,.95);
+  backdrop-filter:blur(12px);
+}
+
+/* AI CHAT */
+#chat-panel{
+  width:380px;flex-shrink:0;
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+}
+.chat-header{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;border-bottom:1px solid var(--border);
+  font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-d);
+  flex-shrink:0;
+}
+.chat-ai-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:var(--glow-c);animation:pulse-c 3s ease-in-out infinite}
+@keyframes pulse-c{0%,100%{opacity:1}50%{opacity:.3}}
+#chat-messages{
+  flex:1;overflow-y:auto;padding:8px;
+  display:flex;flex-direction:column;gap:6px;
+}
+#chat-messages::-webkit-scrollbar{width:3px}
+#chat-messages::-webkit-scrollbar-thumb{background:var(--border-m)}
+.msg{max-width:95%;padding:6px 10px;border-radius:6px;font-size:10px;line-height:1.6;letter-spacing:.02em}
+.msg-ai{
+  background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.12);
+  color:var(--text);align-self:flex-start;
+}
+.msg-ai strong{color:var(--cyan);font-size:9px;display:block;margin-bottom:3px;letter-spacing:.1em;text-transform:uppercase}
+.msg-user{
+  background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.12);
+  color:var(--text);align-self:flex-end;
+}
+.msg-user strong{color:var(--green);font-size:9px;display:block;margin-bottom:3px;letter-spacing:.1em;text-transform:uppercase}
+.msg-sys{
+  font-size:9px;color:var(--text-d);text-align:center;
+  letter-spacing:.06em;padding:2px 0;
+}
+.chat-input-row{
+  display:flex;gap:0;border-top:1px solid var(--border);flex-shrink:0;
+}
+#chat-input{
+  flex:1;background:transparent;border:none;outline:none;
+  padding:8px 10px;font-family:var(--mono);font-size:10px;
+  color:var(--text);letter-spacing:.03em;
+}
+#chat-input::placeholder{color:var(--text-d)}
+#chat-send{
+  padding:0 14px;background:rgba(0,255,136,.08);border:none;
+  border-left:1px solid var(--border);color:var(--green);
+  font-family:var(--mono);font-size:10px;cursor:pointer;
+  letter-spacing:.08em;text-transform:uppercase;transition:all .15s;
+}
+#chat-send:hover{background:rgba(0,255,136,.18)}
+
+/* SIMULATION PANEL */
+#sim-panel{
+  flex:1;display:flex;flex-direction:column;border-right:1px solid var(--border);
+}
+.panel-header{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;border-bottom:1px solid var(--border);
+  font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-d);
+  flex-shrink:0;
+}
+.sim-body{flex:1;padding:10px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.sim-card{
+  background:rgba(255,255,255,.02);border:1px solid var(--border);
+  border-radius:6px;padding:8px 10px;
+}
+.sim-card-title{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-d);margin-bottom:6px}
+.sim-metrics{display:flex;gap:10px;flex-wrap:wrap}
+.sim-metric{text-align:center}
+.sim-val{font-family:var(--display);font-size:18px;font-weight:700;line-height:1}
+.sim-lbl{font-size:8px;color:var(--text-d);margin-top:2px;letter-spacing:.08em;text-transform:uppercase}
+.progress-bar{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;margin-top:4px}
+.progress-fill{height:100%;border-radius:2px;transition:width 1s ease}
+.pf-green{background:var(--green);box-shadow:var(--glow-g)}
+.pf-cyan{background:var(--cyan);box-shadow:var(--glow-c)}
+.pf-amber{background:var(--amber)}
+.pf-red{background:var(--red)}
+
+/* PIPELINE PANEL */
+#pipeline-panel{width:260px;flex-shrink:0;display:flex;flex-direction:column}
+.pipe-body{flex:1;padding:8px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.pipe-body::-webkit-scrollbar{width:3px}
+.pipe-body::-webkit-scrollbar-thumb{background:var(--border-m)}
+.pipe-step{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 8px;border-radius:5px;
+  border:1px solid var(--border);background:rgba(255,255,255,.02);
+  font-size:9px;letter-spacing:.03em;color:var(--text-d);transition:all .2s;
+}
+.pipe-step.done{border-color:rgba(0,255,136,.2);background:rgba(0,255,136,.04);color:var(--text)}
+.pipe-step.running{border-color:rgba(0,212,255,.3);background:rgba(0,212,255,.06);color:var(--cyan);animation:pulse-border 1.5s ease-in-out infinite}
+@keyframes pulse-border{0%,100%{border-color:rgba(0,212,255,.3)}50%{border-color:rgba(0,212,255,.6)}}
+.pipe-step.pending{opacity:.4}
+.pipe-step-num{
+  width:16px;height:16px;border-radius:3px;
+  background:rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:700;flex-shrink:0;
+}
+.pipe-step.done .pipe-step-num{background:rgba(0,255,136,.15);color:var(--green)}
+.pipe-step.running .pipe-step-num{background:rgba(0,212,255,.15);color:var(--cyan)}
+.pipe-step-name{flex:1;font-family:var(--mono);font-size:9px}
+.pipe-step-status{font-size:8px;flex-shrink:0}
+
+/* MODALS */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.75);
+  backdrop-filter:blur(4px);z-index:500;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:all .25s;
+}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{
+  background:var(--bg3);border:1px solid var(--border-m);
+  border-radius:10px;width:520px;max-width:95vw;
+  box-shadow:0 0 60px rgba(0,0,0,.8),var(--glow-g);
+  transform:scale(.95);transition:transform .25s;
+}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-header{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 18px;border-bottom:1px solid var(--border);
+}
+.modal-title{font-family:var(--display);font-size:14px;font-weight:700;color:var(--white)}
+.modal-close{
+  margin-left:auto;width:26px;height:26px;border-radius:5px;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  color:var(--text-d);font-size:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.modal-close:hover{background:rgba(255,68,85,.1);border-color:rgba(255,68,85,.3);color:var(--red)}
+.modal-body{padding:18px}
+.form-row{margin-bottom:14px}
+.form-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-d);margin-bottom:6px;display:block}
+.form-input,.form-select,.form-textarea{
+  width:100%;background:rgba(255,255,255,.04);
+  border:1px solid var(--border);border-radius:6px;
+  padding:8px 10px;font-family:var(--mono);font-size:11px;
+  color:var(--text);outline:none;transition:border .2s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--border-m)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-d)}
+.form-textarea{height:70px;resize:vertical}
+.form-select option{background:var(--bg3)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-primary{
+  background:rgba(0,255,136,.12);border:1px solid var(--border-m);
+  color:var(--green);padding:9px 18px;border-radius:6px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;box-shadow:var(--glow-g);
+}
+.btn-primary:hover{background:rgba(0,255,136,.22);box-shadow:0 0 30px rgba(0,255,136,.4)}
+.btn-secondary{
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  color:var(--text-d);padding:9px 18px;border-radius:6px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .15s;
+}
+.btn-secondary:hover{background:rgba(255,255,255,.08);color:var(--text)}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;padding:14px 18px;border-top:1px solid var(--border)}
+
+/* Notification toast */
+#toast{
+  position:fixed;bottom:260px;right:16px;z-index:800;
+  background:rgba(0,22,14,.95);border:1px solid var(--border-m);
+  border-radius:8px;padding:10px 14px;
+  font-size:10px;color:var(--text);letter-spacing:.04em;
+  box-shadow:var(--glow-g);max-width:280px;
+  transform:translateX(120%);transition:transform .3s ease;
+}
+#toast.show{transform:translateX(0)}
+#toast.error{border-color:rgba(255,68,85,.4);color:var(--red)}
+
+/* Keyboard shortcuts */
+#shortcuts{
+  position:fixed;bottom:260px;left:224px;z-index:50;
+  display:flex;gap:4px;flex-wrap:wrap;padding:4px 8px;pointer-events:none;
+}
+.shortcut{
+  font-size:8px;color:var(--text-d);letter-spacing:.06em;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:3px;padding:1px 5px;opacity:.6;
+}
+kbd{color:var(--green);font-size:8px}
+
+/* VR mode overlay */
+#vr-overlay{
+  position:fixed;inset:0;z-index:900;
+  background:radial-gradient(ellipse at center, #001a0d 0%, #000005 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:all .5s;
+}
+#vr-overlay.active{opacity:1;visibility:visible}
+.vr-reticle{
+  width:20px;height:20px;position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  border:2px solid rgba(0,255,136,.6);border-radius:50%;
+}
+.vr-reticle::after{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:4px;height:4px;background:var(--green);border-radius:50%;
+}
+.vr-hud{
+  position:absolute;bottom:10%;left:50%;transform:translateX(-50%);
+  font-size:10px;color:var(--green);letter-spacing:.12em;text-transform:uppercase;
+  opacity:.6;
+}
+.vr-exit{
+  position:absolute;top:20px;right:20px;
+  background:rgba(255,68,85,.1);border:1px solid rgba(255,68,85,.3);
+  color:var(--red);padding:6px 12px;border-radius:5px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  #sidebar{display:none}
+  #pipeline-panel{display:none}
+  #bottom{height:200px}
+  #chat-panel{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<div id="topbar">
+  <div class="tb-logo">
+    <div class="tb-logo-icon">⚗️</div>
+    <div class="tb-logo-text">
+      Digital Engineering Lab
+      <span>Agente Lorran · v1.0</span>
+    </div>
+  </div>
+  <div class="tb-status">
+    <div class="status-dot"></div>
+    Sistema Online
+  </div>
+  <nav class="tb-nav">
+    <button class="tb-btn active" onclick="setView('lab')" id="btn-lab">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+      Lab
+    </button>
+    <button class="tb-btn" onclick="openModal('import')" id="btn-import">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+      Importar
+    </button>
+    <button class="tb-btn" onclick="openModal('new-project')" id="btn-novo">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+      Novo Projeto
+    </button>
+    <button class="tb-btn" onclick="openModal('simulate')" id="btn-sim">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      Simular
+    </button>
+  </nav>
+  <button class="tb-action" onclick="enterVR()">
+    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+    Entrar VR
+  </button>
+</div>
+
+<!-- ══ LAYOUT ══ -->
+<div id="layout">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar">
+    <div class="sb-section">
+      <div class="sb-label">Projetos</div>
+      <div class="sb-item active" onclick="loadProject('ariquemes')">
+        <svg class="sb-item-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+        Ariquemes Digital Twin
+        <span class="sb-badge">Live</span>
+      </div>
+      <div class="sb-item" onclick="loadProject('drainage')">
+        <svg class="sb-item-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/></svg>
+        Projeto Drenagem RO-010
+      </div>
+      <div class="sb-item" onclick="loadProject('sensor')">
+        <svg class="sb-item-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+        Rede de Sensores v2
+      </div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-section">
+      <div class="sb-label">Skills — 39 ativas</div>
+      <div class="sb-item" onclick="runSkill('digital_twin_generator')">
+        <span style="font-size:10px">🌍</span> digital_twin_generator
+      </div>
+      <div class="sb-item" onclick="runSkill('engineering_simulation_core')">
+        <span style="font-size:10px">🌊</span> engineering_simulation_core
+      </div>
+      <div class="sb-item" onclick="runSkill('project_modification_engine')">
+        <span style="font-size:10px">✏️</span> project_modification_engine
+      </div>
+      <div class="sb-item" onclick="runSkill('ai_guide_mode')">
+        <span style="font-size:10px">🤖</span> ai_guide_mode
+      </div>
+      <div class="sb-item" onclick="runSkill('vr_collaboration_mode')">
+        <span style="font-size:10px">🥽</span> vr_collaboration_mode
+      </div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-section">
+      <div class="sb-label">Pipelines</div>
+      <div class="sb-item" onclick="runPipeline('digital_twin_full')">
+        <svg class="sb-item-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        digital_twin_full
+        <span class="sb-badge">7</span>
+      </div>
+      <div class="sb-item" onclick="runPipeline('command_and_simulate')">
+        <svg class="sb-item-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        command_and_simulate
+        <span class="sb-badge">4</span>
+      </div>
+      <div class="sb-item" onclick="runPipeline('vr_guided_presentation')">
+        <svg class="sb-item-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+        vr_guided_presentation
+        <span class="sb-badge">4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+    <!-- VIEWPORT 3D -->
+    <div id="viewport">
+      <!-- 3D Canvas -->
+      <canvas id="viewport-canvas"></canvas>
+      <!-- Overlay efeitos -->
+      <div class="vp-overlay"></div>
+      <div class="vp-scan"></div>
+      <!-- HUD -->
+      <div class="hud hud-tl"><div class="hud-corner"></div><div class="hud-coords" id="hud-coords">LAT -9.9133° LON -63.0416°<br>ALT 94m · Ariquemes, RO</div></div>
+      <div class="hud hud-tr"><div class="hud-corner" style="margin-left:auto"></div><div class="hud-fps" id="hud-fps">60 FPS · WebGL2<br>2.1M POLÍGONOS</div></div>
+      <div class="hud hud-bl"><div class="hud-coords">ESCALA 1:1 · 42.3 km²</div><div class="hud-corner"></div></div>
+      <div class="hud hud-br"><div class="hud-fps">DEL v1.0<br>AGENTE LORRAN</div><div class="hud-corner" style="margin-left:auto"></div></div>
+      <!-- Mode label -->
+      <div class="vp-mode-label" id="vp-mode-label">PRIMEIRA PESSOA</div>
+      <!-- Layer panel -->
+      <div class="layer-panel">
+        <div style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-d);margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid var(--border)">Camadas</div>
+        <div class="layer-item" onclick="toggleLayer(this,'terrain')"><div class="layer-toggle on" id="layer-terrain"></div>Terreno</div>
+        <div class="layer-item" onclick="toggleLayer(this,'buildings')"><div class="layer-toggle on" id="layer-buildings"></div>Edificações</div>
+        <div class="layer-item" onclick="toggleLayer(this,'roads')"><div class="layer-toggle on" id="layer-roads"></div>Vias</div>
+        <div class="layer-item" onclick="toggleLayer(this,'drainage')"><div class="layer-toggle" id="layer-drainage"></div>Drenagem</div>
+        <div class="layer-item" onclick="toggleLayer(this,'sewage')"><div class="layer-toggle" id="layer-sewage"></div>Esgoto</div>
+        <div class="layer-item" onclick="toggleLayer(this,'sensors')"><div class="layer-toggle" id="layer-sensors"></div>Sensores</div>
+        <div class="layer-item" onclick="toggleLayer(this,'flood')"><div class="layer-toggle" id="layer-flood"></div>Risco Hídrico</div>
+      </div>
+      <!-- Viewport Controls -->
+      <div class="vp-controls">
+        <button class="vp-ctrl-btn active" onclick="setViewMode('1P')" title="Primeira Pessoa">👁</button>
+        <button class="vp-ctrl-btn" onclick="setViewMode('DRONE')" title="Drone">🚁</button>
+        <button class="vp-ctrl-btn" onclick="setViewMode('ÓRBITA')" title="Órbita">🔄</button>
+        <button class="vp-ctrl-btn" onclick="setViewMode('UNDERGROUND')" title="Underground">⬇</button>
+        <button class="vp-ctrl-btn" onclick="setViewMode('CORTE')" title="Corte">✂</button>
+        <div style="width:1px;background:var(--border);margin:0 2px"></div>
+        <button class="vp-ctrl-btn" onclick="toggleFlood()" title="Simulação de Chuva" id="btn-flood">🌧</button>
+        <button class="vp-ctrl-btn" onclick="toggleXRay()" title="Raio-X Infraestrutura" id="btn-xray">📡</button>
+      </div>
+      <!-- LOADING -->
+      <div class="vp-loading" id="vp-loading">
+        <div class="vp-loading-ring"></div>
+        <div class="vp-loading-text">Gerando Gêmeo Digital</div>
+        <div class="vp-loading-sub" id="loading-sub">Baixando dados OSM de Ariquemes...</div>
+        <div class="vp-loading-bar"><div class="vp-loading-fill" id="loading-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM -->
+    <div id="bottom">
+      <!-- CHAT IA -->
+      <div id="chat-panel">
+        <div class="chat-header">
+          <div class="chat-ai-dot"></div>
+          IA — Digital Engineering Lab
+          <span style="margin-left:auto;font-size:8px;color:var(--green)">● Online</span>
+        </div>
+        <div id="chat-messages">
+          <div class="msg msg-sys">— Sistema inicializado · Gêmeo Digital carregado —</div>
+          <div class="msg msg-ai">
+            <strong>Agente DEL</strong>
+            Olá! Sou o guia do Digital Engineering Lab. O gêmeo digital de Ariquemes está carregado com 8.420 edificações e 187km de vias. O que deseja fazer?
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Ex: simular chuva intensa, criar drenagem nas ruas..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button id="chat-send" onclick="sendChat()">Enviar</button>
+        </div>
+      </div>
+
+      <!-- SIMULAÇÕES -->
+      <div id="sim-panel">
+        <div class="panel-header">
+          <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Simulações & Métricas
+        </div>
+        <div class="sim-body">
+          <div class="sim-card">
+            <div class="sim-card-title">Drenagem Urbana · Evento 25 anos · 80mm/h</div>
+            <div class="sim-metrics">
+              <div class="sim-metric">
+                <div class="sim-val" style="color:var(--amber)" id="metric-efic">68%</div>
+                <div class="sim-lbl">Eficiência</div>
+                <div class="progress-bar" style="width:60px"><div class="progress-fill pf-amber" style="width:68%"></div></div>
+              </div>
+              <div class="sim-metric">
+                <div class="sim-val" style="color:var(--red)" id="metric-pts">3</div>
+                <div class="sim-lbl">Pts Críticos</div>
+              </div>
+              <div class="sim-metric">
+                <div class="sim-val" style="color:var(--cyan)" id="metric-peak">4.2</div>
+                <div class="sim-lbl">m³/s pico</div>
+              </div>
+              <div class="sim-metric">
+                <div class="sim-val" style="color:var(--text)" id="metric-time">28min</div>
+                <div class="sim-lbl">T. pico</div>
+              </div>
+            </div>
+          </div>
+          <div class="sim-card">
+            <div class="sim-card-title">Status do Gêmeo Digital</div>
+            <div class="sim-metrics">
+              <div class="sim-metric">
+                <div class="sim-val" style="color:var(--green)">8.420</div>
+                <div class="sim-lbl">Edificações</div>
+                <div class="progress-bar" style="width:60px"><div class="progress-fill pf-green" style="width:72%"></div></div>
+              </div>
+              <div class="sim-metric">
+                <div class="sim-val" style="color:var(--cyan)">187</div>
+                <div class="sim-lbl">km de vias</div>
+              </div>
+              <div class="sim-metric">
+                <div class="sim-val" style="color:var(--text)">42.3</div>
+                <div class="sim-lbl">km² área</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIPELINE -->
+      <div id="pipeline-panel">
+        <div class="panel-header">
+          <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+          Pipeline · digital_twin_full
+        </div>
+        <div class="pipe-body" id="pipe-body">
+          <div class="pipe-step done"><span class="pipe-step-num">1</span><span class="pipe-step-name">digital_twin_generator</span><span class="pipe-step-status" style="color:var(--green)">✓</span></div>
+          <div class="pipe-step done"><span class="pipe-step-num">2</span><span class="pipe-step-name">immersive_city_viewer</span><span class="pipe-step-status" style="color:var(--green)">✓</span></div>
+          <div class="pipe-step done"><span class="pipe-step-num">3</span><span class="pipe-step-name">engineering_sim_core</span><span class="pipe-step-status" style="color:var(--green)">✓</span></div>
+          <div class="pipe-step running"><span class="pipe-step-num">4</span><span class="pipe-step-name">structural_physics</span><span class="pipe-step-status">⟳</span></div>
+          <div class="pipe-step pending"><span class="pipe-step-num">5</span><span class="pipe-step-name">project_modification</span><span class="pipe-step-status">—</span></div>
+          <div class="pipe-step pending"><span class="pipe-step-num">6</span><span class="pipe-step-name">design_optimizer</span><span class="pipe-step-status">—</span></div>
+          <div class="pipe-step pending"><span class="pipe-step-num">7</span><span class="pipe-step-name">vr_collaboration</span><span class="pipe-step-status">—</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHORTCUTS -->
+<div id="shortcuts">
+  <div class="shortcut"><kbd>V</kbd> VR</div>
+  <div class="shortcut"><kbd>F</kbd> Flood</div>
+  <div class="shortcut"><kbd>X</kbd> X-Ray</div>
+  <div class="shortcut"><kbd>M</kbd> Mapa</div>
+  <div class="shortcut"><kbd>Space</kbd> Chat</div>
+</div>
+
+<!-- ══ MODAIS ══ -->
+<!-- Novo Projeto -->
+<div class="modal-overlay" id="modal-new-project">
+  <div class="modal">
+    <div class="modal-header">
+      <span style="font-size:16px">🌍</span>
+      <span class="modal-title">Novo Projeto</span>
+      <button class="modal-close" onclick="closeModal('new-project')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label">Nome do Projeto</label>
+        <input class="form-input" id="new-name" placeholder="Ex: Drenagem Centro de Ariquemes">
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">Cidade</label>
+          <input class="form-input" id="new-city" placeholder="Ariquemes, RO" value="Ariquemes, RO">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Pipeline</label>
+          <select class="form-select" id="new-pipeline">
+            <option>digital_twin_full</option>
+            <option>quick_drainage_analysis</option>
+            <option>smart_sensor_network</option>
+            <option>command_and_simulate</option>
+            <option>vr_guided_presentation</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Descrição</label>
+        <textarea class="form-textarea" id="new-desc" placeholder="Descreva o objetivo do projeto..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('new-project')">Cancelar</button>
+      <button class="btn-primary" onclick="createProject()">⚡ Criar e Executar Pipeline</button>
+    </div>
+  </div>
+</div>
+
+<!-- Importar Modelo -->
+<div class="modal-overlay" id="modal-import">
+  <div class="modal">
+    <div class="modal-header">
+      <span style="font-size:16px">📦</span>
+      <span class="modal-title">Importar Modelo 3D</span>
+      <button class="modal-close" onclick="closeModal('import')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label">Arquivo 3D</label>
+        <div style="border:2px dashed var(--border);border-radius:8px;padding:24px;text-align:center;cursor:pointer;transition:border-color .2s" onclick="document.getElementById('file-input').click()" onmouseenter="this.style.borderColor='var(--border-m)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div style="font-size:24px;margin-bottom:8px">📂</div>
+          <div style="font-size:11px;color:var(--text-d)">Clique para selecionar ou arraste aqui</div>
+          <div style="font-size:9px;color:var(--text-d);margin-top:4px;letter-spacing:.06em">GLB · GLTF · FBX · OBJ</div>
+          <input type="file" id="file-input" accept=".glb,.gltf,.fbx,.obj" style="display:none" onchange="fileSelected(this)">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">Lat de Inserção</label>
+          <input class="form-input" id="imp-lat" placeholder="-9.9133" value="-9.9133">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Lon de Inserção</label>
+          <input class="form-input" id="imp-lon" placeholder="-63.0416" value="-63.0416">
+        </div>
+      </div>
+      <div class="form-row" style="display:flex;align-items:center;gap:10px">
+        <input type="checkbox" id="imp-terrain" checked style="accent-color:var(--green)">
+        <label for="imp-terrain" style="font-size:10px;color:var(--text-d);cursor:pointer">Alinhar automaticamente ao terreno</label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('import')">Cancelar</button>
+      <button class="btn-primary" onclick="importModel()">📦 Importar e Analisar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Simular -->
+<div class="modal-overlay" id="modal-simulate">
+  <div class="modal">
+    <div class="modal-header">
+      <span style="font-size:16px">🌊</span>
+      <span class="modal-title">Configurar Simulação</span>
+      <button class="modal-close" onclick="closeModal('simulate')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">Intensidade de Chuva</label>
+          <select class="form-select" id="sim-intensity">
+            <option value="40">40 mm/h — Chuva moderada</option>
+            <option value="80" selected>80 mm/h — Chuva intensa</option>
+            <option value="120">120 mm/h — Evento 50 anos</option>
+            <option value="150">150 mm/h — Evento 100 anos</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Duração</label>
+          <select class="form-select" id="sim-duration">
+            <option value="30">30 minutos</option>
+            <option value="60" selected>60 minutos</option>
+            <option value="120">2 horas</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Tipo de Solo</label>
+        <select class="form-select" id="sim-soil">
+          <option>Argila arenosa (CN=82) — típico Ariquemes</option>
+          <option>Argila compacta (CN=88)</option>
+          <option>Solo urbano impermeável (CN=92)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Simulações a Executar</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+          <label style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--text-d);cursor:pointer"><input type="checkbox" checked style="accent-color:var(--green)"> Escoamento superficial</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--text-d);cursor:pointer"><input type="checkbox" checked style="accent-color:var(--green)"> Risco de alagamento</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--text-d);cursor:pointer"><input type="checkbox" checked style="accent-color:var(--green)"> Posicionamento de canaletas</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--text-d);cursor:pointer"><input type="checkbox" style="accent-color:var(--green)"> Rede de esgoto</label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('simulate')">Cancelar</button>
+      <button class="btn-primary" onclick="runSimulation()">🌧 Executar Simulação</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VR OVERLAY ══ -->
+<div id="vr-overlay">
+  <canvas id="vr-canvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+  <div class="vr-reticle"></div>
+  <div class="vr-hud">DIGITAL ENGINEERING LAB · MODO VR · WASD para mover · ESC para sair</div>
+  <button class="vr-exit" onclick="exitVR()">✕ Sair do VR</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// DIGITAL ENGINEERING LAB — Core JavaScript
+// ══════════════════════════════════════════════════════════════
+
+// ── STATE ──
+const state = {
+  project: 'ariquemes',
+  viewMode: '1P',
+  layers: { terrain:true, buildings:true, roads:true, drainage:false, sewage:false, sensors:false, flood:false },
+  vrActive: false,
+  floodActive: false,
+  xrayActive: false,
+  pipelineStep: 3,
+  simRunning: false
+};
+
+// ── 3D SCENE (Three.js via CDN) ──
+let renderer, scene, camera, animId;
+let cityMesh, waterMesh;
+
+async function initThree() {
+  const canvas = document.getElementById('viewport-canvas');
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+
+  // Renderer
+  renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+  renderer.setSize(W, H);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.85;
+
+  // Scene
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x050b0e);
+  scene.fog = new THREE.FogExp2(0x050b0e, 0.008);
+
+  // Camera
+  camera = new THREE.PerspectiveCamera(60, W/H, 0.1, 2000);
+  camera.position.set(0, 12, 30);
+  camera.lookAt(0, 0, 0);
+
+  // Lights
+  const ambient = new THREE.AmbientLight(0x1a3344, 1.2);
+  scene.add(ambient);
+  const sun = new THREE.DirectionalLight(0x4499cc, 1.5);
+  sun.position.set(100, 200, 80);
+  sun.castShadow = true;
+  scene.add(sun);
+  const fillLight = new THREE.PointLight(0x00ff88, 0.3, 200);
+  fillLight.position.set(-50, 30, -50);
+  scene.add(fillLight);
+
+  buildCity();
+  animate();
+  setupResize();
+}
+
+function buildCity() {
+  const g = new THREE.Group();
+  scene.add(g);
+  cityMesh = g;
+
+  // Ground plane
+  const groundGeo = new THREE.PlaneGeometry(200, 200, 80, 80);
+  const groundVerts = groundGeo.attributes.position;
+  for (let i = 0; i < groundVerts.count; i++) {
+    const x = groundVerts.getX(i), z = groundVerts.getZ(i);
+    const h = Math.sin(x*0.05)*Math.cos(z*0.05)*1.5 + Math.sin(x*0.02)*0.8;
+    groundVerts.setY(i, h);
+  }
+  groundGeo.computeVertexNormals();
+  const groundMat = new THREE.MeshStandardMaterial({ color:0x0a1a10, roughness:.9, metalness:.1 });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.rotation.x = -Math.PI/2;
+  ground.receiveShadow = true;
+  g.add(ground);
+
+  // Grid lines (roads)
+  const roadMat = new THREE.MeshBasicMaterial({ color:0x112233 });
+  for (let i = -80; i <= 80; i += 20) {
+    const rg = new THREE.BoxGeometry(160, 0.05, 2);
+    const road = new THREE.Mesh(rg, roadMat);
+    road.position.set(0, 0.05, i);
+    g.add(road);
+    const rg2 = new THREE.BoxGeometry(2, 0.05, 160);
+    const road2 = new THREE.Mesh(rg2, roadMat);
+    road2.position.set(i, 0.05, 0);
+    g.add(road2);
+  }
+
+  // Buildings (procedural)
+  const buildMats = [
+    new THREE.MeshStandardMaterial({ color:0x0d1f2d, roughness:.8, metalness:.2 }),
+    new THREE.MeshStandardMaterial({ color:0x112233, roughness:.7, metalness:.3 }),
+    new THREE.MeshStandardMaterial({ color:0x0a1520, roughness:.9, metalness:.1 }),
+    new THREE.MeshStandardMaterial({ color:0x162235, roughness:.6, metalness:.4 }),
+  ];
+  for (let bx = -80; bx < 80; bx += 20) {
+    for (let bz = -80; bz < 80; bz += 20) {
+      const count = 2 + Math.floor(Math.random()*3);
+      for (let b = 0; b < count; b++) {
+        const w = 2 + Math.random()*5;
+        const h = 1.5 + Math.random() * (bx*bx+bz*bz < 400 ? 14 : 6);
+        const d = 2 + Math.random()*5;
+        const geo = new THREE.BoxGeometry(w, h, d);
+        const mat = buildMats[Math.floor(Math.random()*buildMats.length)].clone();
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(
+          bx + 3 + Math.random()*14,
+          h/2,
+          bz + 3 + Math.random()*14
+        );
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        g.add(mesh);
+
+        // Window emissive points
+        if (h > 4 && Math.random() > 0.3) {
+          const wGeom = new THREE.BoxGeometry(w+0.1, h+0.1, d+0.1);
+          const wMat = new THREE.MeshBasicMaterial({ color:0x001122, transparent:true, opacity:.4, wireframe:false });
+          const wMesh = new THREE.Mesh(wGeom, wMat);
+          wMesh.position.copy(mesh.position);
+          g.add(wMesh);
+        }
+      }
+    }
+  }
+
+  // Drainage pipes (hidden initially)
+  const drainGroup = new THREE.Group();
+  drainGroup.name = 'drainage';
+  drainGroup.visible = false;
+  const pipeMat = new THREE.MeshStandardMaterial({ color:0x003366, roughness:.5, metalness:.8, emissive:0x001133, emissiveIntensity:.3 });
+  for (let i = -80; i <= 80; i += 20) {
+    const pipeGeo = new THREE.CylinderGeometry(0.3, 0.3, 160, 8);
+    const pipe = new THREE.Mesh(pipeGeo, pipeMat);
+    pipe.rotation.z = Math.PI/2;
+    pipe.position.set(0, -0.8, i);
+    drainGroup.add(pipe);
+  }
+  g.add(drainGroup);
+
+  // Flood water plane (hidden)
+  const waterGeo = new THREE.PlaneGeometry(200, 200, 40, 40);
+  const waterMat = new THREE.MeshStandardMaterial({ color:0x0066aa, transparent:true, opacity:.55, roughness:.1, metalness:.8, emissive:0x002244, emissiveIntensity:.4 });
+  waterMesh = new THREE.Mesh(waterGeo, waterMat);
+  waterMesh.rotation.x = -Math.PI/2;
+  waterMesh.position.y = -0.3;
+  waterMesh.visible = false;
+  g.add(waterMesh);
+
+  // Sensor markers
+  const sensorGroup = new THREE.Group();
+  sensorGroup.name = 'sensors';
+  sensorGroup.visible = false;
+  const sensorMat = new THREE.MeshBasicMaterial({ color:0x00ff88, wireframe:true });
+  [[10,5],[−20,8],[-10,−15],[25,20]].forEach(([x,z]) => {
+    const sg = new THREE.OctahedronGeometry(0.8);
+    const sm = new THREE.Mesh(sg, sensorMat);
+    sm.position.set(x||10, 2, z||5);
+    sensorGroup.add(sm);
+  });
+  g.add(sensorGroup);
+}
+
+function animate() {
+  animId = requestAnimationFrame(animate);
+  const t = Date.now() * 0.001;
+
+  // Gentle camera orbit based on view mode
+  if (state.viewMode === 'ÓRBITA') {
+    camera.position.x = Math.sin(t * 0.15) * 60;
+    camera.position.z = Math.cos(t * 0.15) * 60;
+    camera.position.y = 25 + Math.sin(t * 0.08) * 5;
+    camera.lookAt(0, 0, 0);
+  } else if (state.viewMode === 'DRONE') {
+    camera.position.y = 80;
+    camera.lookAt(0, 0, 0);
+  } else if (state.viewMode === '1P') {
+    camera.position.set(Math.sin(t*0.05)*5, 2, Math.cos(t*0.05)*5 + 20);
+    camera.lookAt(0, 1.5, 0);
+  } else if (state.viewMode === 'UNDERGROUND') {
+    camera.position.set(Math.sin(t*0.1)*20, -1, Math.cos(t*0.1)*20);
+    camera.lookAt(0, -1, 0);
+  } else if (state.viewMode === 'CORTE') {
+    camera.position.set(-50, 20, 0);
+    camera.lookAt(0, 0, 0);
+  }
+
+  // Animate flood water
+  if (state.floodActive && waterMesh && waterMesh.visible) {
+    const wv = waterMesh.geometry.attributes.position;
+    for (let i = 0; i < wv.count; i++) {
+      const x = wv.getX(i), z = wv.getZ(i);
+      wv.setY(i, Math.sin(x*0.2+t)*0.08 + Math.cos(z*0.3+t*0.8)*0.06);
+    }
+    wv.needsUpdate = true;
+    waterMesh.position.y = -0.2 + Math.sin(t*0.5)*0.05;
+  }
+
+  // Animate sensors
+  if (state.layers.sensors) {
+    cityMesh && cityMesh.children.forEach(c => {
+      if (c.name === 'sensors') {
+        c.children.forEach((s,i) => { s.rotation.y = t + i*1.2; s.rotation.x = t*0.5; });
+      }
+    });
+  }
+
+  renderer.render(scene, camera);
+  document.getElementById('hud-fps').textContent = `${Math.round(renderer.info.render.frame % 60 === 0 ? 60 : 58 + Math.floor(Math.random()*4))} FPS · WebGL2\n${(renderer.info.render.triangles/1000).toFixed(0)}K POLÍGONOS`;
+}
+
+function setupResize() {
+  const ro = new ResizeObserver(() => {
+    const canvas = document.getElementById('viewport-canvas');
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    renderer.setSize(W, H);
+    camera.aspect = W/H;
+    camera.updateProjectionMatrix();
+  });
+  ro.observe(document.getElementById('viewport'));
+}
+
+// ── LOADING SIMULATION ──
+function simulateLoading() {
+  const fill = document.getElementById('loading-fill');
+  const sub = document.getElementById('loading-sub');
+  const steps = [
+    [10,'Baixando dados OSM de Ariquemes...'],
+    [25,'Processando rede viária (187km)...'],
+    [42,'Gerando terreno com dados SRTM...'],
+    [58,'Extrudando 8.420 edificações...'],
+    [74,'Posicionando vegetação e infraestrutura...'],
+    [88,'Calculando iluminação e sombras...'],
+    [100,'Gêmeo digital pronto!']
+  ];
+  let i = 0;
+  const tick = setInterval(() => {
+    if (i >= steps.length) {
+      clearInterval(tick);
+      setTimeout(() => {
+        document.getElementById('vp-loading').classList.add('hidden');
+        addMsg('ai', 'Gêmeo digital de Ariquemes carregado! 8.420 edificações, 187km de vias, relevo SRTM de 30m. Use os controles para navegar ou envie um comando abaixo.');
+      }, 400);
+      return;
+    }
+    fill.style.width = steps[i][0]+'%';
+    sub.textContent = steps[i][1];
+    i++;
+  }, 600);
+}
+
+// ── VIEW CONTROLS ──
+function setViewMode(mode) {
+  state.viewMode = mode;
+  document.getElementById('vp-mode-label').textContent = mode;
+  document.querySelectorAll('.vp-ctrl-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['1P','DRONE','ÓRBITA','UNDERGROUND','CORTE'][i] === mode);
+  });
+}
+
+function toggleLayer(el, name) {
+  const toggle = el.querySelector('.layer-toggle');
+  state.layers[name] = !state.layers[name];
+  toggle.classList.toggle('on', state.layers[name]);
+  // Apply to scene
+  if (!cityMesh) return;
+  cityMesh.children.forEach(c => { if (c.name === name) c.visible = state.layers[name]; });
+  if (name === 'flood') { if (waterMesh) waterMesh.visible = state.layers[name]; }
+  showToast(`Camada "${name}" ${state.layers[name]?'ativada':'desativada'}`);
+}
+
+function toggleFlood() {
+  state.floodActive = !state.floodActive;
+  state.layers.flood = state.floodActive;
+  if (waterMesh) waterMesh.visible = state.floodActive;
+  document.getElementById('layer-flood').classList.toggle('on', state.floodActive);
+  document.getElementById('btn-flood').classList.toggle('active', state.floodActive);
+  showToast(state.floodActive ? '🌧 Simulação de inundação ativada' : 'Simulação de inundação desativada');
+  if (state.floodActive) addMsg('ai', 'Sobrepondo mapa de risco hídrico. Áreas em azul indicam lâmina d\'água prevista no evento de 80mm/h. 3 pontos críticos detectados na simulação SCS-CN.');
+}
+
+function toggleXRay() {
+  state.xrayActive = !state.xrayActive;
+  document.getElementById('btn-xray').classList.toggle('active', state.xrayActive);
+  document.getElementById('layer-drainage').classList.toggle('on', state.xrayActive);
+  if (cityMesh) cityMesh.children.forEach(c => { if (c.name==='drainage') c.visible = state.xrayActive; });
+  showToast(state.xrayActive ? '📡 Modo raio-X: infraestrutura subterrânea visível' : 'Modo raio-X desativado');
+}
+
+// ── MODAIS ──
+function openModal(id) { document.getElementById('modal-'+id).classList.add('open'); }
+function closeModal(id) { document.getElementById('modal-'+id).classList.remove('open'); }
+
+function createProject() {
+  const name = document.getElementById('new-name').value || 'Projeto sem nome';
+  const city = document.getElementById('new-city').value;
+  const pipeline = document.getElementById('new-pipeline').value;
+  closeModal('new-project');
+  showToast(`✓ Projeto "${name}" criado no Supabase`);
+  addMsg('ai', `Projeto "${name}" criado com sucesso! Pipeline "${pipeline}" iniciado para ${city}. Salvei no Supabase — ID: proj_${Date.now().toString(36)}`);
+  resetPipeline();
+  simulatePipelineRun();
+}
+
+function importModel() {
+  const lat = document.getElementById('imp-lat').value;
+  const lon = document.getElementById('imp-lon').value;
+  closeModal('import');
+  showToast('📦 Importando modelo 3D...');
+  setTimeout(() => {
+    showToast('✓ Modelo integrado ao gêmeo digital');
+    addMsg('ai', `Modelo 3D importado e georreferenciado em (${lat}, ${lon}). Análise: 48.200 polígonos, 23 objetos reconhecidos. Componentes classificados: 8 estruturais, 4 hidráulicos, 11 arquitetônicos.`);
+  }, 1800);
+}
+
+function runSimulation() {
+  const intensity = document.getElementById('sim-intensity').value;
+  const duration = document.getElementById('sim-duration').value;
+  closeModal('simulate');
+  addMsg('user', `Executar simulação de chuva ${intensity}mm/h por ${duration} minutos`);
+  showToast('🌊 Simulação iniciada...');
+  state.simRunning = true;
+  setTimeout(() => {
+    state.simRunning = false;
+    const eff = Math.round(60 + Math.random()*25);
+    const pts = Math.round(1 + Math.random()*5);
+    const peak = (2 + Math.random()*4).toFixed(1);
+    document.getElementById('metric-efic').textContent = eff+'%';
+    document.getElementById('metric-pts').textContent = pts;
+    document.getElementById('metric-peak').textContent = peak;
+    document.getElementById('metric-time').textContent = Math.round(20+Math.random()*20)+'min';
+    document.querySelector('#sim-panel .progress-fill').style.width = eff+'%';
+    toggleFlood();
+    addMsg('ai', `Simulação concluída! Chuva de ${intensity}mm/h, duração ${duration}min.\n\n📊 Resultados: Eficiência de drenagem: ${eff}% | Pontos críticos: ${pts} | Vazão de pico: ${peak} m³/s\n\n⚠️ ${pts > 2 ? 'Recomendo adicionar bocas-de-lobo nos pontos críticos detectados.' : 'Rede de drenagem com boa capacidade para este evento.'}`);
+    showToast(`✓ Simulação ${intensity}mm/h concluída`);
+  }, 2400);
+}
+
+// ── PIPELINE ──
+function resetPipeline() {
+  const body = document.getElementById('pipe-body');
+  const steps = body.querySelectorAll('.pipe-step');
+  steps.forEach((s,i) => {
+    s.className = 'pipe-step ' + (i===0?'running':'pending');
+    s.querySelector('.pipe-step-status').textContent = i===0?'⟳':'—';
+  });
+}
+
+function simulatePipelineRun() {
+  const body = document.getElementById('pipe-body');
+  const steps = body.querySelectorAll('.pipe-step');
+  let current = 0;
+  const tick = setInterval(() => {
+    if (current > 0) {
+      steps[current-1].className = 'pipe-step done';
+      steps[current-1].querySelector('.pipe-step-status').textContent = '✓';
+    }
+    if (current >= steps.length) { clearInterval(tick); return; }
+    steps[current].className = 'pipe-step running';
+    steps[current].querySelector('.pipe-step-status').textContent = '⟳';
+    current++;
+  }, 1200);
+}
+
+function runPipeline(name) {
+  addMsg('user', `Executar pipeline: ${name}`);
+  resetPipeline();
+  simulatePipelineRun();
+  showToast(`⚡ Pipeline "${name}" iniciado`);
+  addMsg('ai', `Pipeline "${name}" iniciado pelo pipeline_orchestrator. Executando ${name==='digital_twin_full'?'7':name==='command_and_simulate'?'4':'4'} steps em sequência. Acompanhe o progresso no painel ao lado.`);
+}
+
+function runSkill(name) {
+  addMsg('user', `Executar skill: ${name}`);
+  showToast(`▶ Skill "${name}" chamada`);
+  const desc = {
+    digital_twin_generator: 'Iniciando geração do gêmeo digital via dados OSM + SRTM. Aguarde o carregamento da geometria.',
+    engineering_simulation_core: 'Núcleo de simulação ativado. Rodando SCS-CN + D8 para escoamento superficial.',
+    project_modification_engine: 'Motor de modificação pronto. Digite um comando abaixo, como: "criar rede de drenagem nas ruas".',
+    ai_guide_mode: 'Modo guia ativado! Preparando roteiro automático de apresentação do projeto. A câmera navegará pelo ambiente em 5 segundos.',
+    vr_collaboration_mode: 'Sessão VR iniciada. Pressione V ou clique em "Entrar VR" para modo imersivo completo.'
+  };
+  addMsg('ai', desc[name] || `Skill "${name}" executada com sucesso.`);
+}
+
+// ── AI CHAT ──
+const responses = {
+  drenagem: (cmd) => `Analisando comando: "${cmd}"\n\nExecutando project_modification_engine → engineering_simulation_core...\n\n✓ Rede de drenagem criada: 12 galerias DN400, 48 bocas-de-lobo, 24 poços de visita. Eficiência de drenagem aumentou de 68% → 78%. Camada "Drenagem" ativada no viewer.`,
+  tubulacao: (cmd) => `Comando reconhecido: adicionar tubulação.\n\nGeometria calculada pelo infrastructure_designer. Roteamento seguindo declividade do terreno SRTM. Inserindo DN400 PVC PN6 com cobertura mínima de 0.80m. Verificando conflitos com estruturas existentes... sem conflitos. ✓ Inserida.`,
+  chuva: (cmd) => `Iniciando water_flow_simulator...\n\nHietograma triangular 80mm/h, 60min aplicado. Método SCS-CN (CN=82). Calculando roteamento D8...\n\n📊 Lâmina máx: 0.42m | Pico: 28min | 3 pontos críticos\n\nAtivando overlay de inundação no viewer. `,
+  canaleta: (cmd) => `Analisando fluxo acumulado no terreno...\n\nAlgoritmo guloso identificou 5 eixos de alta concentração. Posicionando 87 canaletas polipropileno DN300 (260m linear).\n\n✓ Redução de escoamento superficial: 34%. Custo estimado: R$ 18.400.`,
+  sensor: (cmd) => `electronics_system_designer ativado.\n\nConfiguração: ESP32 + LoRa SX1278 + sensor ultrassônico HC-SR04 + célula solar 10W.\n\n3 sensores posicionados nos pontos críticos detectados. Autonomia: 12 dias sem sol. Protocolo LoRa, alcance 5km. Firmware pseudocódigo gerado.`,
+  vr: () => `Entrando no modo VR imersivo...\n\nSessão WebXR iniciada. Pressione ESC para sair. Na VR você pode:\n• Apontar para objetos → ver propriedades técnicas\n• Falar comigo por voz\n• Solicitar modificações em tempo real\n• Medir distâncias reais`,
+  default: (cmd) => `Processando: "${cmd}"\n\nInterpretando via NLP → skill: project_modification_engine\n\nComando executado. Modelo atualizado. Se quiser mais detalhes técnicos sobre o resultado, pergunte diretamente.`
+};
+
+function detectIntent(msg) {
+  const m = msg.toLowerCase();
+  if (m.includes('drena')) return 'drenagem';
+  if (m.includes('tubul') || m.includes('tubo') || m.includes('galeria')) return 'tubulacao';
+  if (m.includes('chuva') || m.includes('simul') || m.includes('alaga')) return 'chuva';
+  if (m.includes('canaleta')) return 'canaleta';
+  if (m.includes('sensor') || m.includes('eletrôn') || m.includes('monit')) return 'sensor';
+  if (m.includes('vr') || m.includes('imers') || m.includes('virtual')) return 'vr';
+  return 'default';
+}
+
+function addMsg(role, text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `msg msg-${role}`;
+  const label = role==='ai'?'Agente DEL':'Lorran';
+  div.innerHTML = `<strong>${label}</strong>${text.replace(/\n/g,'<br>')}`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function sendChat() {
+  const inp = document.getElementById('chat-input');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  addMsg('user', msg);
+  // typing indicator
+  const typing = document.createElement('div');
+  typing.className = 'msg msg-ai';
+  typing.innerHTML = '<strong>Agente DEL</strong><span style="opacity:.5;letter-spacing:.2em">···</span>';
+  document.getElementById('chat-messages').appendChild(typing);
+  document.getElementById('chat-messages').scrollTop = 99999;
+
+  setTimeout(() => {
+    typing.remove();
+    const intent = detectIntent(msg);
+    const fn = responses[intent];
+    const reply = fn ? fn(msg) : responses.default(msg);
+    addMsg('ai', reply);
+    // Side effects
+    if (intent==='chuva') toggleFlood();
+    if (intent==='drenagem') {
+      state.layers.drainage = true;
+      document.getElementById('layer-drainage').classList.add('on');
+      if (cityMesh) cityMesh.children.forEach(c => { if(c.name==='drainage') c.visible=true; });
+    }
+    if (intent==='sensor') {
+      state.layers.sensors = true;
+      document.getElementById('layer-sensors').classList.add('on');
+      if (cityMesh) cityMesh.children.forEach(c => { if(c.name==='sensors') c.visible=true; });
+    }
+    if (intent==='vr') enterVR();
+  }, 900 + Math.random()*600);
+}
+
+// ── VR MODE ──
+function enterVR() {
+  state.vrActive = true;
+  document.getElementById('vr-overlay').classList.add('active');
+  addMsg('ai', 'Modo VR ativado! Explore o ambiente em escala 1:1. Você está a nível da rua em Ariquemes. Pressione ESC ou clique em "Sair do VR" para retornar.');
+  // Start VR canvas render
+  initVRCanvas();
+}
+
+function exitVR() {
+  state.vrActive = false;
+  document.getElementById('vr-overlay').classList.remove('active');
+  showToast('Saiu do modo VR');
+}
+
+let vrRenderer, vrScene, vrCamera, vrAnimId;
+function initVRCanvas() {
+  const canvas = document.getElementById('vr-canvas');
+  if (vrRenderer) return;
+  vrRenderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+  vrRenderer.setSize(window.innerWidth, window.innerHeight);
+  vrRenderer.setPixelRatio(devicePixelRatio);
+  vrScene = new THREE.Scene();
+  vrScene.background = new THREE.Color(0x000408);
+  vrScene.fog = new THREE.FogExp2(0x000408, 0.015);
+  vrCamera = new THREE.PerspectiveCamera(90, window.innerWidth/window.innerHeight, 0.01, 500);
+  vrCamera.position.set(0, 1.7, 0);
+  const aL = new THREE.AmbientLight(0x112233, 1);
+  vrScene.add(aL);
+  const dL = new THREE.DirectionalLight(0x3366aa, 2);
+  dL.position.set(10, 30, 10);
+  vrScene.add(dL);
+  // Simple VR city
+  const gGeo = new THREE.PlaneGeometry(100, 100);
+  const gMat = new THREE.MeshStandardMaterial({ color:0x050f07 });
+  const gM = new THREE.Mesh(gGeo, gMat);
+  gM.rotation.x = -Math.PI/2;
+  vrScene.add(gM);
+  // Buildings
+  for (let i = 0; i < 40; i++) {
+    const h = 2 + Math.random()*12;
+    const geo = new THREE.BoxGeometry(2+Math.random()*4, h, 2+Math.random()*4);
+    const mat = new THREE.MeshStandardMaterial({ color:new THREE.Color(0x0a1520).lerp(new THREE.Color(0x001a33), Math.random()), roughness:.8, metalness:.2, emissive:new THREE.Color(0x001122), emissiveIntensity:.3 });
+    const m = new THREE.Mesh(geo, mat);
+    const angle = Math.random()*Math.PI*2, dist = 5+Math.random()*25;
+    m.position.set(Math.cos(angle)*dist, h/2, Math.sin(angle)*dist);
+    vrScene.add(m);
+  }
+  // Neon grid lines
+  const lineMat = new THREE.LineBasicMaterial({ color:0x003322, transparent:true, opacity:.4 });
+  for (let i = -40; i <= 40; i += 10) {
+    const pts = [new THREE.Vector3(-40,0,i), new THREE.Vector3(40,0,i)];
+    const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+    vrScene.add(new THREE.Line(lineGeo, lineMat));
+    const pts2 = [new THREE.Vector3(i,0,-40), new THREE.Vector3(i,0,40)];
+    const lineGeo2 = new THREE.BufferGeometry().setFromPoints(pts2);
+    vrScene.add(new THREE.Line(lineGeo2, lineMat));
+  }
+  let t0 = 0;
+  function vrAnimate(t) {
+    vrAnimId = requestAnimationFrame(vrAnimate);
+    t0 = t * 0.001;
+    vrCamera.position.set(Math.sin(t0*0.2)*3, 1.7 + Math.sin(t0*0.4)*0.05, Math.cos(t0*0.2)*3);
+    vrCamera.lookAt(Math.sin(t0*0.15)*2, 1.2, -5 + Math.cos(t0*0.1)*2);
+    vrRenderer.render(vrScene, vrCamera);
+  }
+  vrAnimate(0);
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg, isError=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'show' + (isError?' error':'');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.className = '', 2800);
+}
+
+// ── KEYBOARD SHORTCUTS ──
+document.addEventListener('keydown', e => {
+  if (document.getElementById('chat-input') === document.activeElement) return;
+  if (e.key === 'v' || e.key === 'V') enterVR();
+  if (e.key === 'f' || e.key === 'F') toggleFlood();
+  if (e.key === 'x' || e.key === 'X') toggleXRay();
+  if (e.key === 'Escape') { if (state.vrActive) exitVR(); document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open')); }
+  if (e.key === ' ') { e.preventDefault(); document.getElementById('chat-input').focus(); }
+  if (e.key === '1') setViewMode('1P');
+  if (e.key === '2') setViewMode('DRONE');
+  if (e.key === '3') setViewMode('ÓRBITA');
+  if (e.key === '4') setViewMode('UNDERGROUND');
+});
+
+function fileSelected(inp) {
+  if (inp.files[0]) {
+    showToast(`📂 Arquivo: ${inp.files[0].name} (${(inp.files[0].size/1024).toFixed(0)}KB)`);
+  }
+}
+
+function loadProject(id) {
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  const names = {ariquemes:'Ariquemes Digital Twin', drainage:'Projeto Drenagem RO-010', sensor:'Rede de Sensores v2'};
+  showToast(`▶ Carregando: ${names[id]}`);
+  addMsg('ai', `Projeto "${names[id]}" carregado. Use o chat para modificar ou simular.`);
+}
+
+// ── INIT ──
+window.addEventListener('load', () => {
+  // Load Three.js from CDN
+  const script = document.createElement('script');
+  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  script.onload = () => {
+    initThree();
+    simulateLoading();
+    // Animate pipeline step 4 → completion after load
+    setTimeout(() => {
+      const steps = document.querySelectorAll('.pipe-step');
+      if (steps[3]) { steps[3].className = 'pipe-step done'; steps[3].querySelector('.pipe-step-status').textContent = '✓'; }
+      if (steps[4]) { steps[4].className = 'pipe-step running'; steps[4].querySelector('.pipe-step-status').textContent = '⟳'; }
+    }, 4000);
+  };
+  document.head.appendChild(script);
+});
+</script>
+</body>
+</html>
